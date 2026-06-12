@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!--
+  OfferForge DEMO build — canned output only.
+  The live generation path is not in this file; the $29 download is the full app.
+
+  The prompt pattern the full app uses (take it, it's readable on purpose):
+
+    You are an elite career coach and hiring manager. Using the JOB POSTING and
+    CANDIDATE RESUME below, produce five assets. Tone: {tone}. Be specific — mirror
+    the posting's actual language and the candidate's real experience; never invent
+    credentials or fabricate experience the candidate does not have.
+    Sections, in order, with literal markers:
+      <<<BULLETS>>>    8-10 rewritten resume bullets, each tagged "[Requirement: X]"
+      <<<COVER>>>      220-280 word cover letter, concrete hook, clichés banned
+      <<<DM>>>         60-90 word LinkedIn message, low-friction ask
+      <<<INTERVIEW>>>  7 most likely questions for THIS role, with suggested answers
+      <<<GAPS>>>       top-3 honest gaps: reframe + one thing to do this week
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OfferForge Demo — sample output, no key, no signup</title>
+<style>
+  :root { --bg:#0b0e14; --panel:#131722; --panel-2:#1a2030; --border:#232b3d; --text:#e8ecf4;
+          --muted:#8b94a8; --accent:#6c8cff; --accent-2:#8a6cff; --green:#3ecf8e; --radius:12px; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; min-height:100vh; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:16px 28px; border-bottom:1px solid var(--border); background:linear-gradient(180deg,#11141f,#0b0e14); }
+  .logo { font-size:19px; font-weight:700; }
+  .logo span { background:linear-gradient(90deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .badge { font-size:12px; color:var(--muted); border:1px solid var(--border); border-radius:99px; padding:3px 10px; }
+  main { display:grid; grid-template-columns:420px 1fr; min-height:calc(100vh - 60px); }
+  @media (max-width:900px){ main{ grid-template-columns:1fr; } }
+  .inputs { border-right:1px solid var(--border); padding:24px; display:flex; flex-direction:column; gap:14px; }
+  label { font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); display:block; margin-bottom:6px; }
+  textarea { width:100%; background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); color:var(--text); padding:12px 14px; font:inherit; resize:vertical; min-height:170px; }
+  .demo-note { background:rgba(108,140,255,.08); border:1px solid rgba(108,140,255,.3); border-radius:var(--radius); padding:10px 14px; font-size:13px; color:var(--muted); }
+  .demo-note b, .demo-note a { color:var(--accent); }
+  .row { display:flex; gap:10px; }
+  button { font:inherit; cursor:pointer; }
+  button.ghost { background:transparent; border:1px solid var(--border); border-radius:8px; color:var(--muted); font-size:13px; font-weight:600; padding:9px 14px; flex:1; }
+  button.ghost:hover, button.ghost.active { color:var(--text); border-color:var(--accent); }
+  a.primary { display:block; text-align:center; background:linear-gradient(90deg,var(--accent),var(--accent-2)); border:none; border-radius:var(--radius); color:white; font-weight:700; padding:14px; text-decoration:none; }
+  a.primary:hover { opacity:.92; }
+  .output { padding:24px 28px; display:flex; flex-direction:column; min-width:0; }
+  .tabs { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+  .tab { background:var(--panel); border:1px solid var(--border); border-radius:99px; color:var(--muted); font-size:13px; font-weight:600; padding:8px 16px; cursor:pointer; }
+  .tab.active { background:var(--panel-2); color:var(--text); border-color:var(--accent); }
+  .pane { flex:1; background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:22px 26px; overflow-y:auto; white-space:pre-wrap; word-wrap:break-word; font-size:14.5px; min-height:420px; }
+  .pane.empty { display:flex; align-items:center; justify-content:center; color:var(--muted); text-align:center; }
+  .toolbar { display:flex; gap:8px; justify-content:flex-end; margin-top:12px; }
+  .status { font-size:13px; color:var(--muted); margin-right:auto; align-self:center; }
+  .status.ok { color:var(--green); }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">⚒️ Offer<span>Forge</span> <span style="font-size:12px;color:var(--muted);-webkit-text-fill-color:var(--muted)">DEMO</span></div>
+  <div class="badge">Canned sample — the $29 download runs live on your own key</div>
+</header>
+<main>
+  <section class="inputs">
+    <div class="demo-note"><b>This hosted page is the demo</b> — canned output, no key, no signup. Pick a persona: the job posting and resume below are the exact inputs, the right side is one unedited DeepSeek V3 run on them. The $29 download is the full single-file app that runs live on your own key (Claude, DeepSeek, or any OpenAI-compatible endpoint).</div>
+    <div class="row">
+      <button class="ghost" id="pm">Demo: Senior PM</button>
+      <button class="ghost" id="eng">Demo: Frontend Engineer</button>
+    </div>
+    <div>
+      <label>Job posting (demo input)</label>
+      <textarea id="jd" readonly></textarea>
+    </div>
+    <div>
+      <label>Resume (demo input)</label>
+      <textarea id="resume" readonly></textarea>
+    </div>
+    <div class="demo-note" id="buyNote" style="display:none">In the live app this took one click and ~1¢ of API cost (DeepSeek) — ~5¢ on Claude. $29 once — <a href="../index.html#pricing">launch pricing →</a></div>
+    <a class="primary" href="../index.html#pricing">Get the full app — $29</a>
+  </section>
+  <section class="output">
+    <div class="tabs" id="tabs">
+      <div class="tab active" data-k="bullets">🎯 Tailored bullets</div>
+      <div class="tab" data-k="cover">✉️ Cover letter</div>
+      <div class="tab" data-k="dm">💬 Recruiter DM</div>
+      <div class="tab" data-k="interview">🎤 Interview prep</div>
+      <div class="tab" data-k="gaps">🔍 Gap analysis</div>
+    </div>
+    <div class="pane empty" id="pane">Pick a persona on the left — the sample loads instantly.</div>
+    <div class="toolbar">
+      <span class="status" id="status"></span>
+      <button class="ghost" style="flex:0" id="copy">Copy tab</button>
+      <button class="ghost" style="flex:0" id="download">Download all (.md)</button>
+    </div>
+  </section>
+</main>
+<script src="./demo-data.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const SECTIONS = ["bullets", "cover", "dm", "interview", "gaps"];
+  let results = {}, active = "bullets";
+
+  $("tabs").addEventListener("click", e => {
+    const t = e.target.closest(".tab"); if (!t) return;
+    document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+    t.classList.add("active"); active = t.dataset.k; render();
+  });
+
+  function render() {
+    const pane = $("pane");
+    if (!results[active]) { pane.classList.add("empty"); pane.textContent = "Pick a persona on the left."; return; }
+    pane.classList.remove("empty");
+    pane.textContent = results[active].trim();
+  }
+
+  function load(k, btn) {
+    const d = window.OFFERFORGE_DEMOS[k];
+    $("jd").value = d.jd; $("resume").value = d.resume;
+    results = d.out;
+    document.querySelectorAll(".row .ghost").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+    document.querySelector('.tab[data-k="bullets"]').classList.add("active");
+    active = "bullets"; render();
+    $("status").className = "status ok";
+    $("status").textContent = "Sample output for the job posting and resume now in the left panel — one unedited DeepSeek V3 run.";
+    $("buyNote").style.display = "";
+  }
+  $("pm").addEventListener("click", () => load("pm", $("pm")));
+  $("eng").addEventListener("click", () => load("eng", $("eng")));
+
+  $("copy").addEventListener("click", async () => {
+    if (!results[active]) return;
+    await navigator.clipboard.writeText(results[active].trim());
+    $("status").textContent = "Copied ✓";
+  });
+  $("download").addEventListener("click", () => {
+    if (!Object.keys(results).length) return;
+    const titles = { bullets:"Tailored Resume Bullets", cover:"Cover Letter", dm:"Recruiter DM", interview:"Interview Prep", gaps:"Gap Analysis" };
+    const md = SECTIONS.filter(k => results[k]).map(k => `## ${titles[k]}\n\n${results[k].trim()}`).join("\n\n---\n\n");
+    const blob = new Blob([`# OfferForge Demo — Sample Application Pack\n\n${md}\n`], { type:"text/markdown" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "offerforge-demo-pack.md"; a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  // auto-load the PM persona so the page is never empty
+  load("pm", $("pm"));
+})();
+</script>
+</body>
+</html>

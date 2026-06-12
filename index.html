@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OfferForge — Forge a tailored job application in 30 seconds</title>
+<meta name="description" content="Paste a job posting and your resume. Get tailored resume bullets, a cover letter, a recruiter DM, interview prep, and a gap analysis — in 30 seconds, no backend, straight from your browser to the AI provider you choose.">
+<style>
+  :root {
+    --bg: #0b0e14; --panel: #131722; --border: #232b3d; --text: #e8ecf4;
+    --muted: #8b94a8; --accent: #6c8cff; --accent-2: #8a6cff; --green: #3ecf8e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+  .logo { font-size: 19px; font-weight: 700; }
+  .logo span { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .btn {
+    display: inline-block; background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: white; font-weight: 700; text-decoration: none; border-radius: 12px;
+    padding: 14px 28px; transition: opacity 0.15s;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn.ghost { background: transparent; border: 1px solid var(--border); color: var(--text); font-weight: 600; }
+  .hero { text-align: center; padding: 72px 0 48px; }
+  .hero h1 { font-size: clamp(32px, 5.5vw, 52px); line-height: 1.12; letter-spacing: -1px; margin-bottom: 20px; }
+  .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { font-size: 19px; color: var(--muted); max-width: 620px; margin: 0 auto 32px; }
+  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .sub { font-size: 13px; color: var(--muted); margin-top: 14px; }
+  .strip { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; padding: 8px 0 56px; color: var(--muted); font-size: 14px; }
+  .strip div { border: 1px solid var(--border); border-radius: 99px; padding: 6px 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; padding-bottom: 64px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+  .card .ico { font-size: 26px; margin-bottom: 10px; }
+  .card h3 { font-size: 16px; margin-bottom: 8px; }
+  .card p { font-size: 14px; color: var(--muted); }
+  h2.sec { text-align: center; font-size: 30px; letter-spacing: -0.5px; margin-bottom: 28px; }
+  .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding-bottom: 72px; max-width: 720px; margin: 0 auto; }
+  .price-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 32px 28px; text-align: center; position: relative; }
+  .price-card.hot { border-color: var(--accent); }
+  .pill { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: white; font-size: 12px; font-weight: 700; border-radius: 99px; padding: 3px 14px; }
+  .price { font-size: 44px; font-weight: 800; margin: 10px 0 2px; }
+  .price s { font-size: 20px; color: var(--muted); font-weight: 400; margin-right: 8px; }
+  .per { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+  .price-card ul { list-style: none; text-align: left; margin: 0 0 24px; font-size: 14.5px; }
+  .price-card li { padding: 7px 0; border-bottom: 1px solid var(--border); }
+  .price-card li::before { content: "✓ "; color: var(--green); font-weight: 700; }
+  .faq { max-width: 680px; margin: 0 auto; padding-bottom: 80px; }
+  details { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); font-size: 14.5px; padding-top: 10px; }
+  footer { border-top: 1px solid var(--border); padding: 28px 0 48px; text-align: center; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="logo">⚒️ Offer<span>Forge</span></div>
+    <a class="btn ghost" href="#pricing">Pricing</a>
+  </nav>
+
+  <section class="hero">
+    <h1>Paste a job posting.<br>Get the <em>entire tailored application</em> back in 30 seconds.</h1>
+    <p>Paste your resume with it and get five coordinated assets: bullets rewritten to the posting's exact requirements, a cover letter that doesn't sound like AI, a recruiter DM, interview prep, and an honest "here's where you're weak" analysis — built from what you actually did, never invented.</p>
+    <div class="cta-row">
+      <a class="btn" href="https://yhm0210.gumroad.com/l/offerforge/LAUNCH?wanted=true" id="buy-top">Get OfferForge — $29</a>
+      <a class="btn ghost" href="./demo/">Try the demo — no key, no signup →</a>
+    </div>
+    <div class="sub">One-time payment · yours forever · 7-day no-questions refund</div>
+    <div class="sub"><strong style="color:var(--text)">$29 launch price until Sat, June 13, 6 AM PT — then $49</strong></div>
+  </section>
+
+  <div class="strip">
+    <div>🔒 No backend — your browser talks straight to your AI provider</div>
+    <div>🙈 Your resume never touches our servers</div>
+    <div>⚡ ~1-5¢ of AI cost per application</div>
+    <div>♾️ Unlimited applications</div>
+  </div>
+
+  <h2 class="sec">Five assets per application, not one</h2>
+  <div class="grid">
+    <div class="card"><div class="ico">🎯</div><h3>Tailored bullets</h3><p>Your real experience, rewritten to mirror the posting's exact requirements — each bullet tagged with the requirement it targets.</p></div>
+    <div class="card"><div class="ico">✉️</div><h3>Cover letters that hook</h3><p>220-280 words, opens with something concrete about the company. "I am writing to express…" is banned at the prompt level.</p></div>
+    <div class="card"><div class="ico">💬</div><h3>Recruiter DM</h3><p>A 60-90 word LinkedIn message that sounds like a human and ends with a low-friction ask.</p></div>
+    <div class="card"><div class="ico">🎤</div><h3>Interview prep</h3><p>The 7 most likely questions for this exact role — with suggested answers built from your actual background.</p></div>
+    <div class="card"><div class="ico">🔍</div><h3>Honest gap analysis</h3><p>Where you're weakest for this role, how to reframe it, and one thing to do this week about it. No tool tells you this.</p></div>
+    <div class="card"><div class="ico">🔑</div><h3>Bring your own key</h3><p>Works with your own API key — Anthropic Claude, DeepSeek (~1¢/run), or any OpenAI-compatible endpoint. No subscription, no middleman markup, no data harvesting.</p></div>
+  </div>
+
+  <h2 class="sec">Don't trust the pitch — read the actual output</h2>
+  <div class="card" style="max-width:680px;margin:0 auto 16px;">
+    <h3 style="margin-bottom:10px">✉️ Cover letter, opening — Senior PM posting, one unedited DeepSeek V3 run</h3>
+    <p style="font-size:15px;line-height:1.7;color:var(--text)">"Your strong activation metrics at Paybridge show you solve exactly what Relay needs: turning a good product into a habit. I lifted week-1 retention from 31% to 47% over 12 months by combining relentless customer discovery (60+ interviews that killed a feature and redirected capacity to workflow automations used by 58% of accounts) with rigorous experimentation (14 A/B tests, pipeline built from scratch in Amplitude)…"</p>
+  </div>
+  <div class="card" style="max-width:680px;margin:0 auto 14px;">
+    <h3 style="margin-bottom:10px">🔍 Gap analysis, same run — the part other tools won't say</h3>
+    <p style="font-size:15px;line-height:1.7;color:var(--text)">"Gap: No direct experience as a PM at a B2B workflow-analytics platform. (a) Reframe: Paybridge Analytics is a B2B analytics suite with 4,200 accounts — same customer type, same operational workflow focus… (b) This week: Download Relay's free trial or demo. Sign up, go through the activation flow as a user. Document the friction points and send a 1-page 'Activation audit' to the hiring manager as a no-pitch value add."</p>
+  </div>
+  <p style="text-align:center;color:var(--muted);font-size:14px;margin:0 auto 64px;max-width:680px">These are the exact samples loaded by the free demo — <a href="./demo/" style="color:var(--accent)">see all five assets and the inputs that produced them, no key, no signup →</a></p>
+
+  <h2 class="sec">The whole setup, honestly</h2>
+  <div class="grid" style="padding-bottom:48px">
+    <div class="card"><div class="ico">1️⃣</div><h3>Buy OfferForge — $29</h3><p>One-time, via Gumroad. You get the app file instantly.</p></div>
+    <div class="card"><div class="ico">2️⃣</div><h3>Get an API key (~5 min)</h3><p>At console.anthropic.com — new accounts buy prepaid credits, currently a $5 minimum, which covers ~100 full applications. Prefer DeepSeek (~1¢/run) or a local model? Both work too. You pay the provider directly; we never touch it.</p></div>
+    <div class="card"><div class="ico">3️⃣</div><h3>Paste &amp; Forge</h3><p>Job posting + resume in, five assets out. No key yet? The demo needs none.</p></div>
+  </div>
+
+  <h2 class="sec" id="pricing">Pricing</h2>
+  <div class="pricing">
+    <div class="price-card hot">
+      <div class="pill">$29 launch price — ends in <span id="cd">…</span></div>
+      <h3>OfferForge</h3>
+      <div class="price"><s>$49</s>$29</div>
+      <div class="per">one-time, forever · total cost: $29 + a few dollars of API credits you buy from your provider directly</div>
+      <ul>
+        <li>Instant download (zip): the full single-file app — runs from your own disk, unlimited applications</li>
+        <li>All 5 asset types per run</li>
+        <li>No account, no tracking, no analytics — a static file you own</li>
+        <li>Free updates for life</li>
+        <li>7-day no-questions money-back guarantee</li>
+      </ul>
+      <a class="btn" href="https://yhm0210.gumroad.com/l/offerforge/LAUNCH?wanted=true" style="width:100%">Buy now — $29</a>
+    </div>
+    <div class="price-card">
+      <div class="pill" style="background:var(--panel-2,#1a2030);border:1px solid var(--border)">$99 launch — $149 after Sat 6 AM PT</div>
+      <h3>Career Sprint Pack</h3>
+      <div class="price"><s>$149</s>$99</div>
+      <div class="per">one-time · $149 after launch</div>
+      <ul>
+        <li>Everything in OfferForge</li>
+        <li>The Prompt Vault: 40 advanced career prompts — salary negotiation, promo docs, LinkedIn rewrite ($19 sold separately)</li>
+        <li>"Land interviews in 14 days" playbook (PDF)</li>
+        <li>Negotiation scripts (#29–34) — one $2,000 offer bump pays for this 20×</li>
+        <li>Priority email support for 30 days</li>
+      </ul>
+      <a class="btn ghost" href="https://yhm0210.gumroad.com/l/offerforge-pro/LAUNCH99?wanted=true" style="width:100%">Get the Sprint Pack — $99</a>
+    </div>
+  </div>
+
+  <div class="faq">
+    <h2 class="sec">Questions</h2>
+    <details><summary>Why isn't this just ChatGPT?</summary><p>You can absolutely do this with raw ChatGPT — if you enjoy re-typing a 400-word prompt five times per application and getting "I am writing to express my interest" back. OfferForge encodes a hiring manager's playbook into one click, produces five coordinated assets at once, is instructed not to fabricate experience — with per-bullet requirement tags so you can verify it didn't — and includes the gap analysis no generic chat will volunteer.</p></details>
+    <details><summary>Where does my resume data go?</summary><p>From your browser directly to your chosen AI provider's API with your own key, and nowhere else. There is no backend. You can verify this — it's one readable HTML file. That's the point.</p></details>
+    <details><summary>What does it cost to run?</summary><p>You bring your own API key — Claude (~5¢ per full five-asset run), DeepSeek (~1¢), or any OpenAI-compatible endpoint including local models. Apply to 100 jobs for between one and five dollars of API cost. Heads-up: new Anthropic API accounts require a one-time minimum credit purchase (currently $5) — that alone covers ~100 full runs. No subscription on either side.</p></details>
+    <details><summary>What exactly do I get for $29?</summary><p>An instant download (zip) of the full single-file app: open it locally, run unlimited applications with your own key, free updates for life via Gumroad re-download. The hosted page on this site is the canned demo; the download is the live tool.</p></details>
+    <details><summary>What's the guarantee?</summary><p>Try it on real applications for 7 days. Not for you — for any reason? Email us and you get a full refund. No forms, no questions. We deliberately don't promise interviews in 7 days: employers take 1–3+ weeks to reply, and nobody selling you a tool controls that.</p></details>
+    <details><summary>Will it make things up about me?</summary><p>It's explicitly instructed not to — and the output is built so you can verify that in seconds. Every resume bullet is tagged with the requirement it targets ("[Requirement: X] — bullet"), so you can check each claim against what's actually in your resume before you send anything. No prompt makes an LLM 100% fabrication-proof, which is why the format is designed for spot-checking, not blind copy-paste. The gap-analysis tab is where it tells you the truth about what's missing — instead of papering over it.</p></details>
+  </div>
+
+  <footer>
+    OfferForge · one HTML file, no backend — <a href="./demo/" style="color:inherit">view the source yourself</a> · support: <a href="mailto:yhm021002@gmail.com" style="color:inherit">yhm021002@gmail.com</a> (I answer personally) · 7-day no-questions refund
+  </footer>
+</div>
+<script src="https://gumroad.com/js/gumroad.js"></script>
+<script>
+(function(){
+  var END = new Date('2026-06-13T06:00:00-07:00'); // = 21:00 北京,早于 Gumroad 折扣码过期
+  var cd = document.getElementById('cd');
+  function tick(){
+    var s = Math.max(0, Math.floor((END - Date.now())/1000));
+    if (s === 0){
+      document.querySelector('.pill').textContent = 'Launch pricing ended';
+      document.querySelector('.price-card.hot .price').innerHTML = '$49';
+      document.querySelectorAll('a.btn').forEach(function(a){ a.textContent = a.textContent.replace('$29','$49').replace('$99','$149'); });
+      return;
+    }
+    var h = Math.floor(s/3600), m = Math.floor(s/60)%60;
+    cd.textContent = h > 0 ? h + 'h ' + m + 'm' : m + 'm ' + (s%60) + 's';
+    setTimeout(tick, h > 0 ? 30000 : 1000);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>
